@@ -81,9 +81,7 @@ for idx, slide in enumerate(slides, 1):
         rounded(d, (112, y-27, W-112, y+31), 16, (248, 250, 247))
         draw_rtl(d, (W//2, y+1), line, font(FONT_REG, 21), INK)
         y += 68
-    arabic_digits = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-    progress = f'المشهد {str(idx).translate(arabic_digits)} من {str(len(slides)).translate(arabic_digits)}'
-    draw_rtl(d, (W//2, 1150), progress, font(FONT_BOLD, 20), GOLD)
+    draw_rtl(d, (W//2, 1150), 'شرح خطوة بخطوة', font(FONT_BOLD, 20), GOLD)
     draw_rtl(d, (W//2, 1194), 'شرح مرئي مختصر لاستخدام المكتبة', font(FONT_REG, 18), MUTED)
     im.save(FRAMES / f'slide-{idx}.png', optimize=True)
 

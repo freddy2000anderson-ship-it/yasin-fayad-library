@@ -109,10 +109,10 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
   function msg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
-  function setAuthed(session){
+  function setAuthed(session,deferLoad=false){
     currentSession=session;
     const email=session?.user?.email?.toLowerCase();
-    if(session && email===ADMIN){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signOut').classList.remove('hidden');$('sessionEmail').textContent=email;loadEverything();}
+    if(session && email===ADMIN){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signOut').classList.remove('hidden');$('sessionEmail').textContent=email;if(!deferLoad)loadEverything();}
     else {$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');$('signOut').classList.add('hidden');$('sessionEmail').textContent='';}
   }
   async function checkSession(){
@@ -129,7 +129,7 @@
     msg('loginMsg',error?'تعذر الإرسال: '+error.message:'تم إرسال رابط الدخول إلى البريد المعتمد. افتحه من الجهاز نفسه ثم ارجع إلى هذه الصفحة.',!!error);
   });
   $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();setAuthed(null);msg('loginMsg','تم تسجيل الخروج.');});
-  supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user?.email?.toLowerCase()===ADMIN){setAuthed(session)}else if(_event==='SIGNED_OUT'||_event==='TOKEN_REFRESHED'){setAuthed(null)}});
+  supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user?.email?.toLowerCase()===ADMIN){setAuthed(session,true);setTimeout(loadEverything,0)}else if(_event==='SIGNED_OUT'){setAuthed(null)}});
   function resetForm(){
     $('itemForm').reset();$('editId').value='';$('status').value='draft';$('editorHeading').textContent='إضافة مادة جديدة';$('awaiting').checked=false;
   }

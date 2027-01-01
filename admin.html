@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16483f">
+  <title>إدارة مكتبة ياسين | صفحة خاصة</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root{--green:#16483f;--green2:#287468;--mint:#e4f1eb;--gold:#c19b5b;--paper:#f6f8f4;--white:#fff;--ink:#20322d;--muted:#718078;--line:#e3eae4;--shadow:0 18px 48px rgba(22,72,63,.09)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 4%,rgba(221,236,247,.42),transparent 24%),var(--paper);color:var(--ink);font-family:Tahoma,"Noto Naskh Arabic","Segoe UI",sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+    header{background:linear-gradient(115deg,#143f39,#287468);color:#fff;padding:15px 0;box-shadow:0 8px 25px rgba(22,72,63,.12)}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:15px;background:#fff1;border:1px solid #ffffff35;display:grid;place-items:center;color:#f2dfb8;font-size:24px}.brand strong{display:block;font-size:15px}.brand small{color:#d8e9e1;font-size:11px}.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:10px 15px;font-size:13px;font-weight:700}.primary{background:var(--green);color:#fff}.soft{background:var(--mint);color:var(--green)}.outline{background:#fff;color:var(--green);border:1px solid #d9e4dd}.danger{background:#fff0ed;color:#a94639;border:1px solid #f1d2cc}.btn:disabled{opacity:.5;cursor:not-allowed}
+    main{padding:32px 0 60px}.intro{margin:0 0 22px}.intro h1{margin:0;color:var(--green);font-size:clamp(24px,4vw,34px)}.intro p{margin:5px 0;color:var(--muted);font-size:13px}.private-note{background:#edf4ef;border:1px solid #dce9df;padding:12px 15px;border-radius:15px;color:#426257;font-size:12px;margin:16px 0 22px}
+    .login,.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}.login{max-width:480px;margin:35px auto}.login h2{margin:0;color:var(--green);font-size:21px}.login p{color:var(--muted);font-size:13px;margin:6px 0 16px}.hidden{display:none!important}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#53645b;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #dce5dd;background:#fff;border-radius:12px;padding:11px 12px;outline:none;font-size:13px;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#83b09c;box-shadow:0 0 0 3px #28746813}.field input[readonly]{background:#f5f7f4;color:#66756d}
+    .msg{min-height:20px;font-size:12px;color:#2c6953;margin-top:8px}.msg.error{color:#b44b40}
+    .dashboard{display:grid;gap:18px}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel h2{margin:0 0 14px;color:var(--green);font-size:18px}.panel h3{margin:0 0 12px;color:var(--green);font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#53645b;margin:10px 0 16px}.checks label{display:flex;align-items:center;gap:6px}.actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.list{display:grid;gap:9px;max-height:680px;overflow:auto}.item{border:1px solid #e5ece6;border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item strong{display:block;color:#22584d;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px}.item-actions{display:flex;gap:5px;flex-wrap:wrap}.item-actions button{padding:6px 9px;font-size:11px}.tag{display:inline-block;background:#edf4ef;color:#41675b;border-radius:99px;padding:3px 8px;font-size:10px}
+    .section-note{font-size:12px;color:var(--muted);margin:-4px 0 13px}.form-end{display:flex;gap:8px;flex-wrap:wrap}.session-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:12px 15px;border-radius:15px;font-size:12px;color:var(--muted)}.session-bar strong{color:var(--green)}
+    footer{text-align:center;color:#88958e;font-size:11px;padding:24px 12px}
+    @media(max-width:850px){.grid2{grid-template-columns:1fr}}
+    @media(max-width:560px){main{padding-top:22px}.login,.panel{padding:16px;border-radius:18px}.two{grid-template-columns:1fr}.head{align-items:flex-start}.head-actions .btn{padding:8px 10px;font-size:11px}.item{align-items:flex-start;flex-direction:column}.item-actions{width:100%}.item-actions button{flex:1}}
+  </style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="./"><span class="mark">۞</span><span><strong>إدارة مكتبة أبي عبد الله ياسين</strong><small>لوحة خاصة بصاحب المكتبة</small></span></a><div class="head-actions"><a class="btn outline" href="./">عرض المكتبة ↗</a><button id="signOut" class="btn outline hidden">تسجيل الخروج</button></div></div></header>
+<main class="wrap">
+  <div class="intro"><h1>لوحة إدارة المكتبة</h1><p>أضف المواد ورتّبها، وحدّث روابط المكتبة وتعريفها. التغييرات المنشورة تظهر مباشرة في واجهة الطلاب.</p></div>
+  <div class="private-note">هذه صفحة مستقلة غير مرتبطة بقائمة الطلاب. الدخول محصور بالبريد المعتمد، وتتحقق قاعدة البيانات من صلاحية كل عملية حفظ أو تعديل أو حذف.</div>
+  <section id="loginCard" class="login">
+    <h2>دخول المشرف</h2><p>أرسل رابط دخول آمن إلى البريد الإلكتروني المعتمد. لا تشارك رابط الدخول أو رمز التحقق مع أحد.</p>
+    <div class="field"><label for="adminEmail">بريد المشرف</label><input id="adminEmail" type="email" value="nivo.t38@gmail.com" readonly></div>
+    <button id="sendLink" class="btn primary" style="width:100%">إرسال رابط الدخول الآمن</button><div id="loginMsg" class="msg"></div>
+  </section>
+  <section id="dashboard" class="dashboard hidden">
+    <div class="session-bar"><span>تم التحقق من حساب المشرف: <strong id="sessionEmail"></strong></span><span class="tag">صلاحيات قاعدة البيانات مفعّلة</span></div>
+    <div class="grid2">
+      <section class="panel">
+        <h2 id="editorHeading">إضافة مادة جديدة</h2>
+        <p class="section-note">اختر «منشورة» حتى تظهر المادة للطلاب. المسودة لا تظهر في الفهرس العام.</p>
+        <form id="itemForm">
+          <input id="editId" type="hidden">
+          <div class="field"><label for="title">عنوان المادة *</label><input id="title" maxlength="220" required placeholder="مثال: شرح كتاب التوحيد"></div>
+          <div class="two">
+            <div class="field"><label for="section">القسم *</label><select id="section"><option>الخطب</option><option>الدروس</option><option>المرئيات</option><option>الصوتيات</option><option>الفوائد</option><option>المقالات والبحوث</option><option>الردود</option><option>أخرى</option></select></div>
+            <div class="field"><label for="status">حالة المادة</label><select id="status"><option value="draft">مسودة</option><option value="published">منشورة</option><option value="hidden">مخفية</option><option value="pending_review">بانتظار المراجعة</option></select></div>
+          </div>
+          <div class="field"><label for="description">وصف مختصر</label><textarea id="description" placeholder="نبذة موجزة عن المادة"></textarea></div>
+          <div class="field"><label for="bodyText">النص أو التفريغ (اختياري)</label><textarea id="bodyText" rows="4" placeholder="أضف نص المادة إن توفر"></textarea></div>
+          <div class="field"><label for="source">رابط المصدر الأصلي</label><input id="source" type="url" placeholder="https://t.me/..."></div>
+          <div class="two">
+            <div class="field"><label for="audio">رابط الملف الصوتي</label><input id="audio" type="url" placeholder="رابط مباشر للصوت"></div>
+            <div class="field"><label for="video">رابط الملف المرئي</label><input id="video" type="url" placeholder="رابط مباشر للفيديو"></div>
+          </div>
+          <div class="field"><label for="file">رابط ملف أو PDF</label><input id="file" type="url" placeholder="رابط الملف"></div>
+          <div class="field"><label for="tags">الكلمات المفتاحية (افصل بينها بفواصل)</label><input id="tags" placeholder="التوحيد، العقيدة، الفوائد"></div>
+          <div class="checks"><label><input id="pinned" type="checkbox"> تمييز المادة</label><label><input id="download" type="checkbox"> السماح بالتنزيل</label><label><input id="awaiting" type="checkbox"> الوسائط لم تُرفق بعد</label></div>
+          <div class="form-end"><button class="btn primary" type="submit">حفظ المادة</button><button class="btn outline" id="resetItem" type="button">إفراغ الحقول</button></div>
+          <div id="itemMsg" class="msg"></div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="toolbar"><h2>مواد المكتبة</h2><span class="tag" id="itemsCount">—</span></div>
+        <div class="field"><input id="adminSearch" type="search" placeholder="ابحث في المواد المسجلة"></div>
+        <div id="itemsList" class="list"><div class="tag">جارٍ تحميل المواد…</div></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>روابط المكتبة العامة</h2><p class="section-note">حدّث رابط القناة أو موقع التحقق من الحديث؛ ستظهر التغييرات في الصفحة الرئيسية.</p>
+      <form id="linksForm">
+        <div class="two">
+          <div class="field"><label for="telegram">رابط قناة تيليغرام</label><input id="telegram" type="url" placeholder="https://t.me/yasinfayad"></div>
+          <div class="field"><label for="facebook">رابط فيسبوك (اختياري)</label><input id="facebook" type="url" placeholder="https://facebook.com/..."></div>
+        </div>
+        <div class="field"><label for="hadith">موقع التحقق من الحديث</label><input id="hadith" type="url" placeholder="https://hdith.com/"></div>
+        <div class="checks"><label><input id="linksVisible" type="checkbox" checked> إظهار الروابط في المكتبة</label></div>
+        <button class="btn primary" type="submit">حفظ الروابط</button><div id="linksMsg" class="msg"></div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>التعريف بصاحب المكتبة</h2><p class="section-note">أدخل المعلومات التي يوافق صاحب المكتبة على نشرها فقط. لن يظهر هذا القسم للطلاب إلا عند تفعيل «اعتماد وإظهار التعريف».</p>
+      <form id="profileForm">
+        <div class="two">
+          <div class="field"><label for="displayName">الاسم الظاهر</label><input id="displayName" value="أبو عبد الله ياسين بن قاسم فياض"></div>
+          <div class="field"><label for="profileTelegram">رابط تيليغرام</label><input id="profileTelegram" type="url" value="https://t.me/yasinfayad"></div>
+        </div>
+        <div class="field"><label for="bio">نبذة تعريفية</label><textarea id="bio" placeholder="نبذة يوافق صاحب المكتبة على نشرها"></textarea></div>
+        <div class="field"><label for="teachers">المشايخ أو الشيوخ (أسماء مفصولة بفواصل، بعد مراجعتها)</label><input id="teachers" placeholder="اكتب الأسماء التي يؤكدها صاحب المكتبة"></div>
+        <div class="two">
+          <div class="field"><label for="whatsapp">وسيلة تواصل (اختياري)</label><input id="whatsapp" type="text" placeholder="رقم أو رابط تواصل"></div>
+          <div class="field"><label for="logo">رابط الشعار (اختياري)</label><input id="logo" type="url" placeholder="رابط صورة الشعار"></div>
+        </div>
+        <div class="checks"><label><input id="contactVisible" type="checkbox"> إظهار معلومات التواصل</label><label><input id="profileApproved" type="checkbox"> اعتماد وإظهار التعريف للطلاب</label></div>
+        <button class="btn primary" type="submit">حفظ التعريف</button><div id="profileMsg" class="msg"></div>
+      </form>
+    </section>
+  </section>
+</main>
+<footer>إدارة خاصة بمكتبة أبي عبد الله ياسين · احرص على مراجعة المواد قبل نشرها.</footer>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  const URL='https://bakmiuqwylcmjtgjlxea.supabase.co';
+  const KEY='sb_publishable_XsQ8ra-0hDxLUMEJsikxWg_mGqin70-';
+  const ADMIN='nivo.t38@gmail.com';
+  const supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const $=id=>document.getElementById(id);
+  let allItems=[], currentSession=null;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
+  function msg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
+  function setAuthed(session){
+    currentSession=session;
+    const email=session?.user?.email?.toLowerCase();
+    if(session && email===ADMIN){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signOut').classList.remove('hidden');$('sessionEmail').textContent=email;loadEverything();}
+    else {$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');$('signOut').classList.add('hidden');$('sessionEmail').textContent='';}
+  }
+  async function checkSession(){
+    const {data,error}=await supabase.auth.getSession();
+    if(error){msg('loginMsg','تعذر قراءة جلسة الدخول: '+error.message,true);return}
+    const session=data.session;
+    if(session && session.user?.email?.toLowerCase()!==ADMIN){await supabase.auth.signOut();setAuthed(null);msg('loginMsg','هذا البريد غير مخوّل لإدارة المكتبة.',true);return}
+    setAuthed(session);
+  }
+  $('sendLink').addEventListener('click',async()=>{
+    msg('loginMsg','جارٍ إرسال رابط الدخول…');
+    const redirectTo=new URL('./admin.html',window.location.href).href;
+    const {error}=await supabase.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:redirectTo,shouldCreateUser:true}});
+    msg('loginMsg',error?'تعذر الإرسال: '+error.message:'تم إرسال رابط الدخول إلى البريد المعتمد. افتحه من الجهاز نفسه ثم ارجع إلى هذه الصفحة.',!!error);
+  });
+  $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();setAuthed(null);msg('loginMsg','تم تسجيل الخروج.');});
+  supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user?.email?.toLowerCase()===ADMIN){setAuthed(session)}else if(_event==='SIGNED_OUT'||_event==='TOKEN_REFRESHED'){setAuthed(null)}});
+  function resetForm(){
+    $('itemForm').reset();$('editId').value='';$('status').value='draft';$('editorHeading').textContent='إضافة مادة جديدة';$('awaiting').checked=false;
+  }
+  $('resetItem').addEventListener('click',resetForm);
+  function renderItems(){
+    const q=$('adminSearch').value.trim().toLocaleLowerCase('ar');
+    const rows=allItems.filter(x=>[x.title,x.section,x.description,...(x.tags||[])].join(' ').toLocaleLowerCase('ar').includes(q));
+    $('itemsCount').textContent=allItems.length+' مادة';
+    $('itemsList').innerHTML=rows.map(x=>'<div class="item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.section)+' · '+esc(x.status==='published'?'منشورة':x.status==='draft'?'مسودة':x.status==='hidden'?'مخفية':'بانتظار المراجعة')+'</small></div><div class="item-actions"><button class="btn soft" data-edit="'+x.id+'">تعديل</button><button class="btn danger" data-delete="'+x.id+'">حذف</button></div></div>').join('')||'<div class="tag">لا توجد نتائج.</div>';
+    $('itemsList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editItem(Number(b.dataset.edit))));
+    $('itemsList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteItem(Number(b.dataset.delete))));
+  }
+  async function loadItems(){
+    const {data,error}=await supabase.from('library_items').select('*').order('updated_at',{ascending:false});
+    if(error){msg('itemMsg','تعذر تحميل المواد: '+error.message,true);return}
+    allItems=data||[];renderItems();
+  }
+  function editItem(id){
+    const x=allItems.find(z=>z.id===id);if(!x)return;
+    $('editId').value=x.id;$('title').value=x.title||'';$('section').value=x.section||'الدروس';$('status').value=x.status||'draft';
+    $('description').value=x.description||'';$('bodyText').value=x.body||'';$('source').value=x.source||'';$('audio').value=x.audio_path||'';$('video').value=x.video_path||'';$('file').value=x.file_path||'';
+    $('tags').value=(x.tags||[]).join('، ');$('pinned').checked=!!x.pinned;$('download').checked=!!x.download_allowed;$('awaiting').checked=!!x.awaiting_media;
+    $('editorHeading').textContent='تعديل المادة';msg('itemMsg','يجري تعديل: '+x.title);window.scrollTo({top:0,behavior:'smooth'});
+  }
+  async function deleteItem(id){
+    const x=allItems.find(z=>z.id===id);if(!x||!confirm('هل تريد حذف «'+x.title+'» نهائيًا؟'))return;
+    const {error}=await supabase.from('library_items').delete().eq('id',id);
+    if(error){msg('itemMsg','تعذر الحذف: '+error.message,true);return}
+    msg('itemMsg','تم حذف المادة.');await loadItems();
+  }
+  $('adminSearch').addEventListener('input',renderItems);
+  $('itemForm').addEventListener('submit',async e=>{
+    e.preventDefault();msg('itemMsg','جارٍ حفظ المادة…');
+    const id=$('editId').value;
+    const existing=id?allItems.find(x=>x.id===Number(id)):null;
+    const status=$('status').value;
+    const title=$('title').value.trim();
+    const tags=$('tags').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+    const payload={
+      slug:existing?.slug||('item-'+Date.now()),
+      title,section:$('section').value,status,
+      description:$('description').value.trim()||null,body:$('bodyText').value.trim()||null,
+      source:safeUrl($('source').value)||null,audio_path:safeUrl($('audio').value)||null,
+      video_path:safeUrl($('video').value)||null,file_path:safeUrl($('file').value)||null,
+      tags,pinned:$('pinned').checked,download_allowed:$('download').checked,awaiting_media:$('awaiting').checked,
+      media_kind:safeUrl($('video').value)?'video':safeUrl($('audio').value)?'audio':null,
+      published_at:status==='published'?(existing?.published_at||new Date().toISOString()):null,
+      ...(!existing?{image_paths:[]}:{})
+    };
+    const req=existing?supabase.from('library_items').update(payload).eq('id',Number(id)):supabase.from('library_items').insert(payload);
+    const {error}=await req;
+    if(error){msg('itemMsg','لم يتم الحفظ: '+error.message,true);return}
+    msg('itemMsg','تم حفظ المادة بنجاح، وستظهر في الفهرس إذا كانت حالتها «منشورة».');resetForm();await loadItems();
+  });
+  async function loadLinks(){
+    const {data,error}=await supabase.from('library_public_links').select('*').eq('id',1).maybeSingle();
+    if(error){msg('linksMsg','تعذر تحميل الروابط: '+error.message,true);return}
+    if(data){$('telegram').value=data.telegram_url||'';$('facebook').value=data.facebook_url||'';$('hadith').value=data.hadith_site_url||'';$('linksVisible').checked=!!data.visible}
+  }
+  $('linksForm').addEventListener('submit',async e=>{
+    e.preventDefault();msg('linksMsg','جارٍ حفظ الروابط…');
+    const payload={id:1,visible:$('linksVisible').checked,telegram_url:safeUrl($('telegram').value)||'',facebook_url:safeUrl($('facebook').value)||'',hadith_site_url:safeUrl($('hadith').value)||'',updated_at:new Date().toISOString()};
+    const {error}=await supabase.from('library_public_links').upsert(payload,{onConflict:'id'});
+    msg('linksMsg',error?'تعذر الحفظ: '+error.message:'تم تحديث الروابط. ستنعكس في المكتبة العامة.',!!error);
+  });
+  async function loadProfile(){
+    const {data,error}=await supabase.from('library_public_profile').select('*').eq('id',1).maybeSingle();
+    if(error){msg('profileMsg','تعذر تحميل التعريف: '+error.message,true);return}
+    if(!data)return;
+    $('displayName').value=data.display_name||'';$('bio').value=data.bio||'';$('teachers').value=(data.teachers||[]).join('، ');
+    $('contactVisible').checked=!!data.contact_visible;$('profileTelegram').value=data.telegram_url||'';
+    $('whatsapp').value=data.whatsapp||'';$('logo').value=data.logo_path||'';$('profileApproved').checked=!!data.approved;
+  }
+  $('profileForm').addEventListener('submit',async e=>{
+    e.preventDefault();msg('profileMsg','جارٍ حفظ التعريف…');
+    const payload={id:1,approved:$('profileApproved').checked,display_name:$('displayName').value.trim(),bio:$('bio').value.trim(),teachers:$('teachers').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),contact_visible:$('contactVisible').checked,telegram_url:safeUrl($('profileTelegram').value)||'https://t.me/yasinfayad',whatsapp:$('whatsapp').value.trim()||null,logo_path:safeUrl($('logo').value)||null,updated_at:new Date().toISOString()};
+    const {error}=await supabase.from('library_public_profile').upsert(payload,{onConflict:'id'});
+    msg('profileMsg',error?'تعذر الحفظ: '+error.message:'تم حفظ التعريف. '+(payload.approved?'سيظهر في المكتبة العامة.':'لن يظهر للطلاب ما دام غير معتمد.'),!!error);
+  });
+  async function loadEverything(){await Promise.all([loadItems(),loadLinks(),loadProfile()]);}
+  await checkSession();
+</script>
+</body>
+</html>

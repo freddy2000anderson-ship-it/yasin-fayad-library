@@ -31,7 +31,7 @@
   <div class="private-note">هذه صفحة مستقلة غير مرتبطة بقائمة الطلاب. الدخول محصور بالبريد المعتمد، وتتحقق قاعدة البيانات من صلاحية كل عملية حفظ أو تعديل أو حذف.</div>
   <section id="loginCard" class="login">
     <h2>دخول المشرف</h2><p>أرسل رابط دخول آمن إلى البريد الإلكتروني المعتمد. لا تشارك رابط الدخول أو رمز التحقق مع أحد.</p>
-    <div class="field"><label for="adminEmail">بريد المشرف</label><input id="adminEmail" type="email" value="nivo.t38@gmail.com" readonly></div>
+    <div class="field"><label for="adminEmail">بريد المشرف</label><input id="adminEmail" type="email" autocomplete="email" required placeholder="أدخل البريد الإلكتروني المعتمد"></div>
     <button id="sendLink" class="btn primary" style="width:100%">إرسال رابط الدخول الآمن</button><div id="loginMsg" class="msg"></div>
   </section>
   <section id="dashboard" class="dashboard hidden">
@@ -103,34 +103,47 @@
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
   const URL='https://bakmiuqwylcmjtgjlxea.supabase.co';
   const KEY='sb_publishable_XsQ8ra-0hDxLUMEJsikxWg_mGqin70-';
-  const ADMIN='nivo.t38@gmail.com';
   const supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
   let allItems=[], currentSession=null;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
   function msg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
-  function setAuthed(session,deferLoad=false){
+  function setPanel(session){
     currentSession=session;
-    const email=session?.user?.email?.toLowerCase();
-    if(session && email===ADMIN){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signOut').classList.remove('hidden');$('sessionEmail').textContent=email;if(!deferLoad)loadEverything();}
+    if(session){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signOut').classList.remove('hidden');$('sessionEmail').textContent='تم التحقق من صلاحية إدارة المكتبة';}
     else {$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');$('signOut').classList.add('hidden');$('sessionEmail').textContent='';}
+  }
+  async function verifySession(session){
+    if(!session){setPanel(null);return}
+    const {data,error}=await supabase.rpc('is_library_admin');
+    if(error || data!==true){
+      await supabase.auth.signOut();
+      setPanel(null);
+      msg('loginMsg','هذا الحساب غير مخوّل لإدارة المكتبة. استخدم البريد المعتمد لدى صاحب المكتبة.',true);
+      return;
+    }
+    setPanel(session);
+    await loadEverything();
   }
   async function checkSession(){
     const {data,error}=await supabase.auth.getSession();
     if(error){msg('loginMsg','تعذر قراءة جلسة الدخول: '+error.message,true);return}
-    const session=data.session;
-    if(session && session.user?.email?.toLowerCase()!==ADMIN){await supabase.auth.signOut();setAuthed(null);msg('loginMsg','هذا البريد غير مخوّل لإدارة المكتبة.',true);return}
-    setAuthed(session);
+    await verifySession(data.session);
   }
   $('sendLink').addEventListener('click',async()=>{
+    const email=$('adminEmail').value.trim().toLowerCase();
+    if(!email){msg('loginMsg','أدخل البريد الإلكتروني المعتمد أولًا.',true);return}
     msg('loginMsg','جارٍ إرسال رابط الدخول…');
     const redirectTo=new URL('./admin.html',window.location.href).href;
-    const {error}=await supabase.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:redirectTo,shouldCreateUser:true}});
-    msg('loginMsg',error?'تعذر الإرسال: '+error.message:'تم إرسال رابط الدخول إلى البريد المعتمد. افتحه من الجهاز نفسه ثم ارجع إلى هذه الصفحة.',!!error);
+    const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:redirectTo,shouldCreateUser:true}});
+    msg('loginMsg',error?'تعذر الإرسال: '+error.message:'إذا كان هذا هو بريد المشرف المعتمد، فسيصلك رابط الدخول. افتحه من الجهاز نفسه ثم ارجع إلى هذه الصفحة.',!!error);
   });
-  $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();setAuthed(null);msg('loginMsg','تم تسجيل الخروج.');});
-  supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user?.email?.toLowerCase()===ADMIN){setAuthed(session,true);setTimeout(loadEverything,0)}else if(_event==='SIGNED_OUT'){setAuthed(null)}});
+  $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();setPanel(null);msg('loginMsg','تم تسجيل الخروج.');});
+  supabase.auth.onAuthStateChange((_event,session)=>{
+    if(_event==='SIGNED_OUT'){setPanel(null);return}
+    if(session)setTimeout(()=>verifySession(session),0);
+  });
   function resetForm(){
     $('itemForm').reset();$('editId').value='';$('status').value='draft';$('editorHeading').textContent='إضافة مادة جديدة';$('awaiting').checked=false;
   }

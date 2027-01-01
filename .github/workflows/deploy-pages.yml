@@ -23,14 +23,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      - name: Install tutorial rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core libraqm-dev libharfbuzz-dev libfribidi-dev
+          python -m pip install --upgrade pip Pillow
+
+      - name: Generate Arabic usage tutorial
+        run: python scripts/build_tutorial.py
+
+      - name: Prepare public site
+        run: |
+          mkdir -p _site
+          cp index.html admin.html icon.svg manifest.webmanifest sw.js tutorial-poster.svg tutorial.mp4 .nojekyll _site/
+
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

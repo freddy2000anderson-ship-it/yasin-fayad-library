@@ -44,7 +44,7 @@ slides = [
     {'tag':'الخطوة الأولى','title':'تصفّح الأقسام',
      'desc':'اختر القسم الذي تبحث فيه،\nلتصل إلى مادته دون عناء.',
      'panel_title':'أقسام المكتبة',
-     'panel_lines':['الخطب  •  الدروس والمحاضرات','الفوائد  •  المقالات والبحوث','الصوتيات  •  المرئيات'],'accent':BLUE},
+     'panel_lines':['الخطب، الدروس والمحاضرات','الفوائد، المقالات والبحوث','الصوتيات، المرئيات'],'accent':BLUE},
     {'tag':'الخطوة الثانية','title':'ابحث بسهولة',
      'desc':'اكتب كلمة من عنوان المادة أو موضوعها،\nثم اختر النتيجة المناسبة.',
      'panel_title':'ابحث في مواد المكتبة',
@@ -79,9 +79,11 @@ for idx, slide in enumerate(slides, 1):
     y = 870
     for line in slide['panel_lines']:
         rounded(d, (112, y-27, W-112, y+31), 16, (248, 250, 247))
-        draw_rtl(d, (W//2, y+1), '•  ' + line, font(FONT_REG, 21), INK)
+        draw_rtl(d, (W//2, y+1), line, font(FONT_REG, 21), INK)
         y += 68
-    draw_rtl(d, (W//2, 1150), f'{idx}  /  {len(slides)}', font(FONT_BOLD, 20), GOLD)
+    arabic_digits = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+    progress = f'المشهد {str(idx).translate(arabic_digits)} من {str(len(slides)).translate(arabic_digits)}'
+    draw_rtl(d, (W//2, 1150), progress, font(FONT_BOLD, 20), GOLD)
     draw_rtl(d, (W//2, 1194), 'شرح مرئي مختصر لاستخدام المكتبة', font(FONT_REG, 18), MUTED)
     im.save(FRAMES / f'slide-{idx}.png', optimize=True)
 
